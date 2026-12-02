@@ -8,6 +8,18 @@ from agnp import __version__
 from agnp.predict import Screener, LEVELS_PPM
 
 S = Screener()
+
+# Hugging Face's free tier runs Gradio Spaces on ZeroGPU hardware, which refuses to start unless at least one function is
+# marked with @spaces.GPU. The model needs no GPU: all analysis runs on the CPU, and this marker function is never called,
+# so visitors' GPU quota is not used.
+try:
+    import spaces
+
+    @spaces.GPU
+    def _zerogpu_marker():
+        return None
+except ImportError:  # running locally, without the Hugging Face "spaces" package
+    pass
 EXAMPLES = sorted(str(p) for p in (Path(__file__).parent / "examples").glob("*.jpg"))
 fmt = lambda p: ("0" if p == 0 else f"{p:g}") + " ppm"
 
