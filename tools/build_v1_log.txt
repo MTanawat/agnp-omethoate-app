@@ -1,0 +1,13 @@
+photos: 84 | all checks passed: True
+max |diff| 12 color vs nowb_raw12.csv: 1.6608936448392342e-13
+max |diff| 8 absorbance vs physical_part*.csv: 1.6653345369377348e-16
+seed 0 vs run_s0.json: max |diff| level probs 0.007500000000000007 | MRL probs 0.0025000000000000577
+seed 0 exact 52.4 | MRL 96.4
+domain: training max distance 8.16 warn_at 8.57 reject_at 13.88
+app vs model probabilities, max |diff| on 10 photos: 0.0
+training photos accepted: 84 of 84
+July photos (other batch): accepted 129 of 135 | with warning 41
+synthetic noise rejected
+synthetic black rejected
+synthetic white rejected
+synthetic gray rejected

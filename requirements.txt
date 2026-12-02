@@ -1,0 +1,8 @@
+# Exact versions: the .joblib models must be loaded by the scikit-learn/numpy versions that wrote them,
+# and Pillow must match so that image resizing gives the same pixels as in the paper's analysis.
+scikit-learn==1.7.2
+numpy==2.2.6
+joblib==1.6.0
+pillow==12.3.0
+gradio==6.33.0
+huggingface_hub==2.5.0

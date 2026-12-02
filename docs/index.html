@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AgNP–omethoate smartphone screening</title>
+<meta name="description" content="Smartphone screening of omethoate with a silver-nanoparticle color assay and machine learning (version 1.0).">
+<style>
+:root{--bg:#ffffff;--fg:#1a2029;--muted:#5e6675;--rule:#e1e4ea;--accent:#a8701a;--card:#f7f8fa}
+@media (prefers-color-scheme:dark){:root{--bg:#14171c;--fg:#e8eaee;--muted:#9aa1ad;--rule:#2c313a;--accent:#e0a64a;--card:#1c2027}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+main{max-width:760px;margin:0 auto;padding:40px 16px 64px}h1{font-size:1.9rem;line-height:1.25;margin:0 0 8px}h2{font-size:1.2rem;margin:40px 0 10px;padding-top:12px;border-top:1px solid var(--rule)}
+p.lead{color:var(--muted);margin:0 0 24px}.btn{display:inline-block;background:var(--accent);color:#fff;text-decoration:none;font-weight:600;padding:12px 22px;border-radius:8px}
+.btn.alt{background:transparent;color:var(--accent);border:1.5px solid var(--accent);margin-left:8px}.note{color:var(--muted);font-size:.9rem;margin-top:10px}
+table{width:100%;border-collapse:collapse;font-size:.95rem}td,th{padding:7px 6px;border-bottom:1px solid var(--rule);text-align:left;vertical-align:top}td:last-child{white-space:nowrap}
+ol,ul{padding-left:22px}code,pre{background:var(--card);border-radius:6px}pre{padding:12px;overflow-x:auto;font-size:.85rem;white-space:pre-wrap}footer{color:var(--muted);font-size:.85rem;margin-top:48px}
+@media (max-width:520px){.btn.alt{margin:10px 0 0}td:last-child{white-space:normal}}
+</style>
+</head>
+<body>
+<main>
+<h1>AgNP–omethoate smartphone screening</h1>
+<p class="lead">Version 1.0 — the app used in the paper <em>Development of a Silver Nanoparticle-Based Colorimetric Method for Omethoate Detection Integrated with Machine Learning Image Analysis</em>.</p>
+<p><a class="btn" href="SPACE_URL">Open the app</a><a class="btn alt" href="https://github.com/GITHUB_USER/agnp-omethoate-app/tree/main/examples">Example photographs</a></p>
+<p class="note">The app runs on a free Hugging Face Space. If nobody has used it for a while, it needs about a minute to wake up.</p>
+
+<h2>What it does</h2>
+<p>You upload a smartphone photograph of a reacted silver-nanoparticle (AgNP) cuvette taken in the imaging box. The app returns two results:</p>
+<ul>
+<li><strong>MRL decision:</strong> whether the sample is at or below, or above, the maximum residue limit (MRL) of 0.01 ppm, with the model probability;</li>
+<li><strong>estimated concentration level:</strong> one of 0, 0.005, 0.01, 0.05, 0.1, 0.5, 1, 5 and 10 ppm.</li>
+</ul>
+<p>It is a screening tool: confirm samples above the MRL with a laboratory method.</p>
+
+<h2>How it works</h2>
+<ol>
+<li>The app finds the dark holder arms and the bottom of the cuvette, and measures the liquid in a region in the middle of the cuvette, away from the walls and the floor.</li>
+<li>It computes 12 color features from the mean color of that region (RGB, chromaticity, HSV, CIELAB). It also computes 8 absorbance features, using the white wall of the box as 100% and the dark holder arms as 0%.</li>
+<li>Two Extra Trees models (400 trees each) give the MRL decision and the concentration level.</li>
+</ol>
+
+<h2>Taking the photograph</h2>
+<ul>
+<li>Phone: Samsung Galaxy S21 (SM-G991B), main rear camera, 4032 × 3024 JPEG, flash off, ISO 50.</li>
+<li>Imaging box: 15 × 10 × 20 cm, white interior, fixed light source and dark holder arms.</li>
+<li>Place the cuvette upright between the holder arms and keep the phone fixed at the front of the box.</li>
+</ul>
+
+<h2>Performance in the paper</h2>
+<p>Measured on 84 cuvettes, one photograph each, with ten repetitions of five-fold cross-validation. Every test cuvette was unseen during training.</p>
+<table>
+<tr><th>Measure</th><th>Value</th></tr>
+<tr><td>MRL decision, accuracy</td><td>96.1% (95% CI 92.4–99.2%)</td></tr>
+<tr><td>Sensitivity / specificity</td><td>96.1% / 96.0%</td></tr>
+<tr><td>Area under the ROC curve</td><td>0.990</td></tr>
+<tr><td>Nine levels, exact (chance 11.1%)</td><td>51.2% (95% CI 41.7–60.4%)</td></tr>
+<tr><td>Within one level</td><td>88.1%</td></tr>
+<tr><td>Three bands (≤ 0.01, 0.05–0.5, 1–10 ppm)</td><td>87.1%</td></tr>
+<tr><td>Limit of detection, single photograph</td><td>0.082 ppm</td></tr>
+</table>
+
+<h2>Limitations</h2>
+<ul>
+<li>The models were trained on one AgNP batch, one smartphone and one imaging box. Check each new reagent batch with standards before use.</li>
+<li>The example photographs are from the training set, so their confidence is optimistic.</li>
+<li>The app checks that the photograph shows a cuvette in the imaging box. It cannot detect a failed preparation or a photograph taken before the color has developed.</li>
+</ul>
+
+<h2>Code, models and versions</h2>
+<p>Source code and trained models: <a href="https://github.com/GITHUB_USER/agnp-omethoate-app">github.com/GITHUB_USER/agnp-omethoate-app</a>. Archived versions: <a href="https://doi.org/ZENODO_DOI">doi.org/ZENODO_DOI</a>. Version 1.0 was used in the paper.</p>
+
+<h2>How to cite</h2>
+<pre>[Paper citation to be added after publication]
+AgNP–omethoate smartphone screening, version 1.0. https://doi.org/ZENODO_DOI</pre>
+
+<footer>Version 1.0.0 · MIT licence · King Mongkut's University of Technology Thonburi</footer>
+</main>
+</body>
+</html>
