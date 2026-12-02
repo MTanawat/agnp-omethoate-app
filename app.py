@@ -53,4 +53,4 @@ with gr.Blocks(title="AgNP–omethoate smartphone screening") as demo:
                 "(Samsung Galaxy S21) and one imaging box; check each new reagent batch with standards before use.")
 
 if __name__ == "__main__":
-    demo.launch()
+    demo.launch(ssr_mode=False)
